@@ -12,8 +12,8 @@ jobs:
 
       - name: Unpack project from zip
         run: |
-          ZIP=$(find . -maxdepth 1 -name '*.zip' -print -quit)
-          test -n "$ZIP" || { echo "NO ZIP FILE in repo root"; exit 1; }
+          ZIP=aman-project.zip
+          test -f "$ZIP" || { echo "MISSING aman-project.zip"; exit 1; }
           rm -rf project
           mkdir project
           unzip -q "$ZIP" -d project
